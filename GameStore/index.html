@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fénix Store · Videojuegos digitales para PC y consola</title>
+  <meta name="description" content="Fénix Store vende claves digitales de GTA V, Minecraft, Cyberpunk 2077 y Forza Horizon 5 para PC, PlayStation y Xbox.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <meta name="theme-color" content="#120b07">
+  <meta property="og:title" content="Fénix Store · Videojuegos digitales">
+  <meta property="og:description" content="Cuatro juegos en catálogo, clave digital al confirmar la compra.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/cyberpunk.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23e3222b'/%3E%3Cstop offset='.55' stop-color='%23ff6b1a'/%3E%3Cstop offset='1' stop-color='%23ffc93c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='url(%23g)' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!--
+  tasteskill 2.5.1 · plan
+  kind: gaming (tienda de videojuegos digitales) · page type software · site-kind gaming
+  deal: brand palette (amarillo, naranja y rojo de fénix, colores del cliente) · type reddit (Reddit Sans + JetBrains Mono)
+        radius soft · buttons pill · mark ring · nav-cards · rhythm dark-band · close-type · footer-statement
+  moment: cursor-spotlight en el hero (una luz cálida sigue al puntero) · hero entrance on load
+  sections: hero (destacado elegible) · catalogo (filtros + 4 tarjetas) · pasos (compra en tres pasos) · preguntas · footer.closing
+-->
+
+<header class="nav" id="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="brand" href="#top" aria-label="Fénix Store, inicio">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="brand__name">Fénix Store</span>
+    </a>
+
+    <nav class="nav__links" id="nav-links" aria-label="Principal">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#destacado">Destacado</a>
+      <a href="#pasos">Compra</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="btn btn--secondary cart-toggle" type="button" data-cart-open aria-haspopup="dialog" aria-controls="cart">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor"/></svg>
+        <span class="cart-toggle__label">Carrito</span>
+        <span class="cart-count" data-cart-count aria-label="0 juegos en el carrito">0</span>
+      </button>
+      <a class="btn btn--primary nav__cta" href="#catalogo">Comprar juegos</a>
+      <button class="btn btn--secondary menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú">
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO · el juego destacado se elige con las miniaturas (clic, sin carrusel automático) -->
+  <section class="hero" id="destacado" data-enter data-spotlight>
+    <div class="hero__light" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="hero__notice" data-enter-item>4 juegos en catálogo · clave digital al confirmar</p>
+        <h1 class="hero__title">
+          <span class="line" data-enter-item>Fénix Store,</span>
+          <span class="line" data-enter-item>juegos digitales</span>
+          <span class="line" data-enter-item>para PC y consola</span>
+        </h1>
+        <p class="hero__lead" data-enter-item>Elige tu juego, págalo y recibe la clave para activarlo en Steam, PlayStation Store o Microsoft Store.</p>
+        <div class="btn-row" data-enter-item>
+          <a class="btn btn--primary" href="#catalogo">
+            Comprar juegos
+            <svg class="m-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--secondary" href="#pasos">Ver cómo comprar</a>
+        </div>
+      </div>
+
+      <div class="hero__stage" data-enter-item>
+        <div class="feature" data-feature>
+          <div class="feature__media">
+            <img class="feature__img" data-feature-img src="images/cyberpunk.webp" width="1280" height="720" alt="Calle de una megaciudad futurista de noche bajo la lluvia, con letreros de neón" fetchpriority="high">
+          </div>
+          <div class="feature__box">
+            <div class="feature__info">
+              <p class="feature__meta" data-feature-meta>Rol · CD Projekt Red · 2020</p>
+              <h2 class="feature__title" data-feature-title>Cyberpunk 2077</h2>
+            </div>
+            <div class="feature__buy">
+              <span class="price" data-feature-price data-assumed>S/ 149.90</span>
+              <button class="btn btn--primary btn--sm" type="button" data-add data-feature-add data-id="cyberpunk">Añadir al carrito</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="thumbs" role="group" aria-label="Elegir juego destacado">
+          <button class="thumb" type="button" data-thumb="gta-v" aria-pressed="false">
+            <img src="images/gta-v.webp" width="1280" height="720" alt="" loading="lazy">
+            <span class="thumb__name">GTA V</span>
+          </button>
+          <button class="thumb" type="button" data-thumb="minecraft" aria-pressed="false">
+            <img src="images/minecraft.webp" width="1280" height="720" alt="" loading="lazy">
+            <span class="thumb__name">Minecraft</span>
+          </button>
+          <button class="thumb" type="button" data-thumb="cyberpunk" aria-pressed="true">
+            <img src="images/cyberpunk.webp" width="1280" height="720" alt="" loading="lazy">
+            <span class="thumb__name">Cyberpunk 2077</span>
+          </button>
+          <button class="thumb" type="button" data-thumb="forza" aria-pressed="false">
+            <img src="images/forza.webp" width="1280" height="720" alt="" loading="lazy">
+            <span class="thumb__name">Forza Horizon 5</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO · las tarjetas son la fuente de datos: app.js lee sus data-* -->
+  <section class="section" id="catalogo">
+    <div class="wrap">
+      <div class="section__head section__head--split">
+        <h2>Catálogo de juegos. <span class="muted">Precios en soles.</span></h2>
+        <p class="section__lead">Filtra por género, busca por nombre u ordena por precio. Cada compra incluye una clave digital para la plataforma que elijas.</p>
+      </div>
+
+      <form class="toolbar" role="search" data-filters onsubmit="return false">
+        <div class="field field--search">
+          <label for="search">Buscar</label>
+          <input id="search" name="q" type="search" autocomplete="off" placeholder="Nombre del juego" data-search>
+        </div>
+
+        <fieldset class="chips">
+          <legend>Género</legend>
+          <button class="chip" type="button" data-genre="todos" aria-pressed="true">Todos</button>
+          <button class="chip" type="button" data-genre="accion" aria-pressed="false">Acción</button>
+          <button class="chip" type="button" data-genre="sandbox" aria-pressed="false">Sandbox</button>
+          <button class="chip" type="button" data-genre="rol" aria-pressed="false">Rol</button>
+          <button class="chip" type="button" data-genre="carreras" aria-pressed="false">Carreras</button>
+        </fieldset>
+
+        <div class="field field--sort">
+          <label for="sort">Ordenar</label>
+          <select id="sort" name="sort" data-sort>
+            <option value="destacados">Destacados</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="nombre">Nombre: A a Z</option>
+          </select>
+        </div>
+      </form>
+
+      <p class="results" data-results aria-live="polite">4 juegos</p>
+
+      <ul class="grid-games" data-grid>
+        <li class="card game" data-game
+            data-id="gta-v" data-title="Grand Theft Auto V" data-short="GTA V"
+            data-price="89.90" data-genres="accion mundo-abierto" data-order="1"
+            data-meta="Acción · Rockstar Games · 2013" data-image="images/gta-v.webp"
+            data-alt="Avenida con palmeras de una gran ciudad soleada al atardecer, con un auto deportivo rojo">
+          <a class="game__media m-zoom" href="#destacado" data-show="gta-v" aria-label="Destacar Grand Theft Auto V">
+            <img src="images/gta-v.webp" width="1280" height="720" alt="Avenida con palmeras de una gran ciudad soleada al atardecer, con un auto deportivo rojo" loading="lazy">
+          </a>
+          <div class="game__body">
+            <p class="game__meta">Acción · Rockstar Games · 2013</p>
+            <h3 class="game__title">Grand Theft Auto V</h3>
+            <p class="game__text">Tres criminales y una ciudad entera en Los Santos. Incluye el acceso a GTA Online.</p>
+            <ul class="tags" aria-label="Plataformas"><li>PC</li><li>PlayStation</li><li>Xbox</li></ul>
+          </div>
+          <div class="game__foot">
+            <span class="price" data-assumed>S/ 89.90</span>
+            <button class="btn btn--primary btn--sm" type="button" data-add data-id="gta-v">Añadir al carrito</button>
+          </div>
+        </li>
+
+        <li class="card game" data-game
+            data-id="minecraft" data-title="Minecraft" data-short="Minecraft"
+            data-price="99.00" data-genres="sandbox supervivencia" data-order="2"
+            data-meta="Sandbox · Mojang Studios · 2011" data-image="images/minecraft.webp"
+            data-alt="Mundo de bloques con colinas, árboles cúbicos y una cascada al atardecer">
+          <a class="game__media m-zoom" href="#destacado" data-show="minecraft" aria-label="Destacar Minecraft">
+            <img src="images/minecraft.webp" width="1280" height="720" alt="Mundo de bloques con colinas, árboles cúbicos y una cascada al atardecer" loading="lazy">
+          </a>
+          <div class="game__body">
+            <p class="game__meta">Sandbox · Mojang Studios · 2011</p>
+            <h3 class="game__title">Minecraft</h3>
+            <p class="game__text">Construye, explora y sobrevive en un mundo hecho de bloques, solo o con amigos.</p>
+            <ul class="tags" aria-label="Plataformas"><li>PC</li><li>PlayStation</li><li>Xbox</li><li>Switch</li></ul>
+          </div>
+          <div class="game__foot">
+            <span class="price" data-assumed>S/ 99.00</span>
+            <button class="btn btn--primary btn--sm" type="button" data-add data-id="minecraft">Añadir al carrito</button>
+          </div>
+        </li>
+
+        <li class="card game" data-game
+            data-id="cyberpunk" data-title="Cyberpunk 2077" data-short="Cyberpunk 2077"
+            data-price="149.90" data-genres="rol accion mundo-abierto" data-order="3"
+            data-meta="Rol · CD Projekt Red · 2020" data-image="images/cyberpunk.webp"
+            data-alt="Calle de una megaciudad futurista de noche bajo la lluvia, con letreros de neón">
+          <a class="game__media m-zoom" href="#destacado" data-show="cyberpunk" aria-label="Destacar Cyberpunk 2077">
+            <img src="images/cyberpunk.webp" width="1280" height="720" alt="Calle de una megaciudad futurista de noche bajo la lluvia, con letreros de neón" loading="lazy">
+          </a>
+          <div class="game__body">
+            <p class="game__meta">Rol · CD Projekt Red · 2020</p>
+            <h3 class="game__title">Cyberpunk 2077</h3>
+            <p class="game__text">Rol de acción en Night City, una megaciudad obsesionada con el poder y las mejoras corporales.</p>
+            <ul class="tags" aria-label="Plataformas"><li>PC</li><li>PlayStation</li><li>Xbox</li></ul>
+          </div>
+          <div class="game__foot">
+            <span class="price" data-assumed>S/ 149.90</span>
+            <button class="btn btn--primary btn--sm" type="button" data-add data-id="cyberpunk">Añadir al carrito</button>
+          </div>
+        </li>
+
+        <li class="card game" data-game
+            data-id="forza" data-title="Forza Horizon 5" data-short="Forza Horizon 5"
+            data-price="189.90" data-genres="carreras mundo-abierto" data-order="4"
+            data-meta="Carreras · Playground Games · 2021" data-image="images/forza.webp"
+            data-alt="Auto deportivo naranja derrapando en un camino de desierto al atardecer">
+          <a class="game__media m-zoom" href="#destacado" data-show="forza" aria-label="Destacar Forza Horizon 5">
+            <img src="images/forza.webp" width="1280" height="720" alt="Auto deportivo naranja derrapando en un camino de desierto al atardecer" loading="lazy">
+          </a>
+          <div class="game__body">
+            <p class="game__meta">Carreras · Playground Games · 2021</p>
+            <h3 class="game__title">Forza Horizon 5</h3>
+            <p class="game__text">Carreras en mundo abierto por los paisajes de México, con cientos de autos para conducir.</p>
+            <ul class="tags" aria-label="Plataformas"><li>PC</li><li>PlayStation</li><li>Xbox</li></ul>
+          </div>
+          <div class="game__foot">
+            <span class="price" data-assumed>S/ 189.90</span>
+            <button class="btn btn--primary btn--sm" type="button" data-add data-id="forza">Añadir al carrito</button>
+          </div>
+        </li>
+      </ul>
+
+      <div class="empty" data-empty hidden>
+        <p>Ningún juego coincide con tu búsqueda.</p>
+        <button class="link" type="button" data-reset>Quitar filtros</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASOS · banda oscura con un diagrama de tres pasos y un pulso que corre por la línea -->
+  <section class="section section--band" id="pasos">
+    <div class="wrap">
+      <div class="section__head">
+        <h2>Compra en tres pasos. <span class="muted">Sin envíos ni discos.</span></h2>
+        <p class="section__lead">Todo el proceso ocurre en la web: eliges el juego, pagas y activas la clave en tu cuenta de la plataforma.</p>
+      </div>
+
+      <div class="steps-wrap" data-flow>
+      <div class="flow" aria-hidden="true">
+        <span class="flow__line"><span class="flow__pulse"></span></span>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num">01</span>
+          <h3 class="step__title">Elige el juego y la plataforma</h3>
+          <p class="step__text">Añade uno o varios juegos al carrito y revisa el total antes de pagar.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">02</span>
+          <h3 class="step__title">Paga el pedido en línea</h3>
+          <p class="step__text">El pedido se confirma en cuanto el pago queda aprobado.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">03</span>
+          <h3 class="step__title">Activa la clave en tu cuenta</h3>
+          <p class="step__text">Recibes la clave por correo y la canjeas en Steam, PlayStation Store o Microsoft Store.</p>
+        </li>
+      </ol>
+      </div>
+
+      <ul class="platforms" aria-label="Plataformas compatibles">
+        <li>Steam</li>
+        <li>PlayStation Store</li>
+        <li>Microsoft Store</li>
+        <li>Nintendo eShop</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS · respuestas siempre abiertas, sin acordeón -->
+  <section class="section" id="preguntas">
+    <div class="wrap faq">
+      <div class="section__head">
+        <h2>Preguntas frecuentes</h2>
+        <p class="section__lead">Lo que más nos preguntan antes de la primera compra.</p>
+      </div>
+      <dl class="faq__list">
+        <div class="faq__item">
+          <dt>¿Qué recibo al comprar un juego?</dt>
+          <dd>Una clave digital por correo para canjear el juego en la tienda de tu plataforma. No hay envío físico.</dd>
+        </div>
+        <div class="faq__item">
+          <dt>¿Puedo comprar varios juegos a la vez?</dt>
+          <dd>Sí. Añádelos al carrito, ajusta las cantidades y paga todo en un solo pedido.</dd>
+        </div>
+        <div class="faq__item">
+          <dt>¿El carrito se guarda si cierro la página?</dt>
+          <dd>Sí. El carrito queda guardado en este navegador hasta que finalices la compra o lo vacíes.</dd>
+        </div>
+        <div class="faq__item">
+          <dt>¿En qué plataformas funcionan las claves?</dt>
+          <dd>Cada tarjeta del catálogo lista sus plataformas: PC, PlayStation, Xbox y, en el caso de Minecraft, también Switch.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="closing" id="contacto">
+  <div class="wrap closing__wrap">
+    <div class="close">
+      <p class="close__kicker">Fénix Store</p>
+      <p class="close__title">GTA V, Minecraft, Cyberpunk 2077 y Forza Horizon 5, con clave digital.</p>
+      <a class="btn btn--primary btn--xl" href="#catalogo">
+        Comprar juegos
+        <svg class="m-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <div class="directory">
+      <div class="directory__cols">
+        <a class="brand" href="#top" aria-label="Fénix Store, volver arriba">
+          <span class="mark" aria-hidden="true"></span>
+          <span class="brand__name">Fénix Store</span>
+        </a>
+        <nav class="directory__col" aria-label="Tienda">
+          <p class="directory__head">Tienda</p>
+          <a href="#catalogo">Catálogo</a>
+          <a href="#destacado">Destacado</a>
+        </nav>
+        <nav class="directory__col" aria-label="Ayuda">
+          <p class="directory__head">Ayuda</p>
+          <a href="#pasos">Cómo comprar</a>
+          <a href="#preguntas">Preguntas</a>
+          <a href="mailto:hola@fenixstore.example">Escríbenos</a>
+        </nav>
+      </div>
+      <div class="legal">
+        <span>© <span data-year>2026</span> Fénix Store</span>
+        <span>Los nombres y logos de los juegos son marcas de sus respectivos dueños. Imágenes de referencia para el entorno de pruebas.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CARRITO · <dialog> nativo: foco atrapado y Esc para cerrar -->
+<dialog class="cart" id="cart" aria-labelledby="cart-title">
+  <div class="cart__panel">
+    <div class="cart__head">
+      <h2 class="cart__title" id="cart-title">Tu carrito</h2>
+      <button class="icon-btn" type="button" data-cart-close aria-label="Cerrar carrito">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <ul class="cart__list" data-cart-list></ul>
+
+    <div class="cart__empty" data-cart-empty>
+      <p>Tu carrito está vacío.</p>
+      <a class="link" href="#catalogo" data-cart-close>Ver el catálogo</a>
+    </div>
+
+    <div class="cart__foot" data-cart-foot hidden>
+      <div class="cart__total">
+        <span>Total</span>
+        <strong data-cart-total>S/ 0.00</strong>
+      </div>
+      <button class="btn btn--primary cart__checkout" type="button" data-checkout>Finalizar compra</button>
+      <button class="link cart__clear" type="button" data-cart-clear>Vaciar carrito</button>
+      <p class="cart__status" data-cart-status role="status"></p>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
