@@ -151,8 +151,11 @@ activemq-data/
 
 # Environments
 .env
+.env.*
+!.env.example
 .envrc
 .venv
+.python-version
 env/
 venv/
 ENV/
@@ -221,3 +224,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local-only project notes and operational details
+/filtrer/
+/.claude/context.md

@@ -1,6 +1,6 @@
 /* ==========================================================================
    Fénix Store · app.js
-   - El catálogo se lee del HTML (cada [data-game] es la fuente de datos).
+   - El catálogo inicial viene del HTML y se actualiza desde /api/products.
    - Carrito persistido en localStorage ("fenix-store:cart").
    - Filtros, búsqueda y orden del catálogo.
    - Destacado del hero elegible por miniaturas (sin rotación automática).
@@ -42,6 +42,111 @@
       },
     ])
   );
+
+  function buildGameCard(game) {
+    const card = document.createElement("li");
+    card.className = "card game";
+    card.dataset.game = "";
+    card.dataset.id = game.id;
+    card.dataset.title = game.title;
+    card.dataset.short = game.short;
+    card.dataset.price = String(game.price);
+    card.dataset.genres = game.genres.join(" ");
+    card.dataset.order = String(game.order);
+    card.dataset.meta = game.meta;
+    card.dataset.image = game.image;
+    card.dataset.alt = game.alt;
+
+    const mediaLink = document.createElement("a");
+    mediaLink.className = "game__media m-zoom";
+    mediaLink.href = "#destacado";
+    mediaLink.dataset.show = game.id;
+    mediaLink.setAttribute("aria-label", `Destacar ${game.title}`);
+    mediaLink.addEventListener("click", () => showFeatured(game.id));
+    const image = document.createElement("img");
+    image.src = game.image;
+    image.width = 1280;
+    image.height = 720;
+    image.alt = game.alt;
+    image.loading = "lazy";
+    mediaLink.append(image);
+
+    const body = document.createElement("div");
+    body.className = "game__body";
+    const meta = document.createElement("p");
+    meta.className = "game__meta";
+    meta.textContent = game.meta;
+    const title = document.createElement("h3");
+    title.className = "game__title";
+    title.textContent = game.title;
+    const description = document.createElement("p");
+    description.className = "game__text";
+    description.textContent = game.description;
+    const platforms = document.createElement("ul");
+    platforms.className = "tags";
+    platforms.setAttribute("aria-label", "Plataformas");
+    game.platforms.forEach((platform) => {
+      const item = document.createElement("li");
+      item.textContent = platform;
+      platforms.append(item);
+    });
+    body.append(meta, title, description, platforms);
+
+    const footer = document.createElement("div");
+    footer.className = "game__foot";
+    const price = document.createElement("span");
+    price.className = "price";
+    price.dataset.assumed = "";
+    price.textContent = formatPrice(Number(game.price));
+    const addButton = document.createElement("button");
+    addButton.className = "btn btn--primary btn--sm";
+    addButton.type = "button";
+    addButton.dataset.add = "";
+    addButton.dataset.id = game.id;
+    addButton.textContent = "Añadir al carrito";
+    footer.append(price, addButton);
+
+    card.append(mediaLink, body, footer);
+    return card;
+  }
+
+  function normalizeApiProduct(product) {
+    if (
+      !product ||
+      typeof product.id !== "string" ||
+      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(product.id) ||
+      typeof product.title !== "string" ||
+      typeof product.short !== "string" ||
+      typeof product.description !== "string" ||
+      !Number.isFinite(Number(product.price)) ||
+      !Array.isArray(product.genres) ||
+      !product.genres.every((genre) => typeof genre === "string") ||
+      !Array.isArray(product.platforms) ||
+      !product.platforms.every((platform) => typeof platform === "string") ||
+      typeof product.order !== "number" ||
+      typeof product.meta !== "string" ||
+      typeof product.image !== "string" ||
+      !/^images\/[a-z0-9._/-]+$/i.test(product.image) ||
+      product.image.includes("..") ||
+      typeof product.alt !== "string"
+    ) {
+      throw new Error("La API devolvió un producto con formato no válido.");
+    }
+
+    return {
+      id: product.id,
+      title: product.title,
+      short: product.short,
+      price: Number(product.price),
+      genres: product.genres,
+      order: product.order,
+      meta: product.meta,
+      image: product.image,
+      alt: product.alt,
+      description: product.description,
+      platforms: product.platforms,
+    };
+  }
 
   /* ---------- Carrito ---------- */
   const readCart = () => {
@@ -259,7 +364,7 @@
   const grid = $("[data-grid]");
   const searchEl = $("[data-search]");
   const sortEl = $("[data-sort]");
-  const chips = $$("[data-genre]");
+  let chips = $$("[data-genre]");
   const resultsEl = $("[data-results]");
   const emptyGridEl = $("[data-empty]");
   const filters = { q: "", genre: "todos", sort: "destacados" };
@@ -299,13 +404,46 @@
     emptyGridEl.hidden = visible !== 0;
   }
 
-  chips.forEach((chip) =>
-    chip.addEventListener("click", () => {
-      filters.genre = chip.dataset.genre;
-      chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
-      applyFilters();
-    })
-  );
+  function bindGenreChips() {
+    chips.forEach((chip) =>
+      chip.addEventListener("click", () => {
+        filters.genre = chip.dataset.genre;
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+        applyFilters();
+      })
+    );
+  }
+  bindGenreChips();
+
+  function renderGenreFilters(categories) {
+    const fieldset = $(".chips");
+    if (!fieldset) return;
+    const legend = $("legend", fieldset);
+    const allChip = document.createElement("button");
+    allChip.className = "chip";
+    allChip.type = "button";
+    allChip.dataset.genre = "todos";
+    allChip.setAttribute("aria-pressed", "true");
+    allChip.textContent = "Todos";
+
+    const categoryChips = categories.map((category) => {
+      if (typeof category.slug !== "string" || typeof category.name !== "string") {
+        throw new Error("La API devolvió una categoría con formato no válido.");
+      }
+      const chip = document.createElement("button");
+      chip.className = "chip";
+      chip.type = "button";
+      chip.dataset.genre = category.slug;
+      chip.setAttribute("aria-pressed", "false");
+      chip.textContent = category.name;
+      return chip;
+    });
+
+    fieldset.replaceChildren(...[legend, allChip, ...categoryChips].filter(Boolean));
+    chips = $$("[data-genre]", fieldset);
+    if (!categories.some((category) => category.slug === filters.genre)) filters.genre = "todos";
+    bindGenreChips();
+  }
   searchEl?.addEventListener("input", () => {
     filters.q = searchEl.value;
     applyFilters();
@@ -333,7 +471,7 @@
     price: $("[data-feature-price]"),
     add: $("[data-feature-add]"),
   };
-  const thumbs = $$("[data-thumb]");
+  let thumbs = $$("[data-thumb]");
 
   function showFeatured(id) {
     const g = catalog.get(id);
@@ -361,6 +499,32 @@
   $$("[data-show]").forEach((a) =>
     a.addEventListener("click", () => showFeatured(a.dataset.show))
   );
+
+  function renderFeaturedThumbs(games) {
+    const container = $(".thumbs");
+    if (!container) return;
+    const buttons = games.map((game) => {
+      const button = document.createElement("button");
+      button.className = "thumb";
+      button.type = "button";
+      button.dataset.thumb = game.id;
+      button.setAttribute("aria-pressed", "false");
+      const image = document.createElement("img");
+      image.src = game.image;
+      image.width = 1280;
+      image.height = 720;
+      image.alt = "";
+      image.loading = "lazy";
+      const name = document.createElement("span");
+      name.className = "thumb__name";
+      name.textContent = game.short;
+      button.append(image, name);
+      button.addEventListener("click", () => showFeatured(game.id));
+      return button;
+    });
+    container.replaceChildren(...buttons);
+    thumbs = $$("[data-thumb]", container);
+  }
 
   /* ---------- Menú móvil ---------- */
   const menuBtn = $(".menu-toggle");
@@ -458,10 +622,70 @@
     renderCount(false);
   });
 
+  async function loadCatalogFromApi() {
+    if (!grid) return;
+    const status = $("[data-catalog-status]");
+    try {
+      const [productsResponse, categoriesResponse] = await Promise.all([
+        fetch("/api/products"),
+        fetch("/api/categories"),
+      ]);
+      if (!productsResponse.ok || !categoriesResponse.ok) {
+        throw new Error(`API respondió ${productsResponse.status}/${categoriesResponse.status}.`);
+      }
+
+      const [apiProducts, apiCategories] = await Promise.all([
+        productsResponse.json(),
+        categoriesResponse.json(),
+      ]);
+      if (!Array.isArray(apiProducts) || !Array.isArray(apiCategories)) {
+        throw new Error("La API devolvió una respuesta de catálogo no válida.");
+      }
+      if (apiCategories.some((category) => typeof category.slug !== "string" || typeof category.name !== "string")) {
+        throw new Error("La API devolvió una categoría con formato no válido.");
+      }
+
+      const games = apiProducts.map(normalizeApiProduct);
+      if (!games.length) throw new Error("La API devolvió un catálogo vacío.");
+      if (new Set(games.map((game) => game.id)).size !== games.length) {
+        throw new Error("La API devolvió identificadores de producto duplicados.");
+      }
+
+      const cards = games.map((game) => {
+        const el = buildGameCard(game);
+        return [game.id, { ...game, el }];
+      });
+      grid.replaceChildren(...cards.map(([, game]) => game.el));
+      catalog.clear();
+      cards.forEach(([id, game]) => catalog.set(id, game));
+      cart = readCart();
+      saveCart();
+      renderCart();
+      renderCount(false);
+      renderGenreFilters(apiCategories);
+      renderFeaturedThumbs(games);
+      const featuredId = catalog.has(feature.add.dataset.id) ? feature.add.dataset.id : games[0].id;
+      showFeatured(featuredId);
+      const catalogCount = $("[data-catalog-count]");
+      if (catalogCount) {
+        catalogCount.textContent = `${games.length} ${games.length === 1 ? "juego" : "juegos"} en catálogo · clave digital al confirmar`;
+      }
+      applyFilters();
+      if (status) status.hidden = true;
+    } catch (error) {
+      console.error("No se pudo cargar el catálogo desde la API.", error);
+      if (status) {
+        status.textContent = "No se pudo cargar el catálogo desde la API. Se muestran los datos publicados temporalmente.";
+        status.hidden = false;
+      }
+    }
+  }
+
   /* ---------- Arranque ---------- */
   renderCart();
   renderCount(false);
   applyFilters();
+  loadCatalogFromApi();
 
   /* ---------- API pública para pruebas ---------- */
   window.FenixStore = Object.freeze({
